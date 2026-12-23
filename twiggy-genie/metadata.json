@@ -1,0 +1,6 @@
+{
+  "name": "Twiggy Genie",
+  "description": "AI-powered food ordering assistant with a genuine Streamable HTTP MCP server, multi-turn Gemini tool calling, dietary/allergen/budget guardrails, live cart, order tracking, and automated evaluation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

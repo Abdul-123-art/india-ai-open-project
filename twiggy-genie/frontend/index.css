@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Malayalam", Georgia, serif;
+  --font-sans: "DM Sans", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Malayalam", "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f6f6f3;
+  --color-surface: #ffffff;
+  --color-surface-muted: #efefea;
+  --color-ink: #141517;
+  --color-ink-muted: #5a5d62;
+  --color-ink-subtle: #787b80;
+  --color-line: #e3e2dc;
+  --color-accent: #c8431b;
+  --color-accent-hover: #a83513;
+  --color-accent-soft: #fdf0eb;
+  --color-veg: #166534;
+  --color-nonveg: #991b1b;
+  --color-jain: #7c2d12;
+  --color-warn: #92400e;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-size: 16px;
+  }
+
+  html[data-font-size="sm"] {
+    font-size: 14.5px;
+  }
+
+  html[data-font-size="lg"] {
+    font-size: 17.5px;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    background-color: #111214;
+    color: #f3f4f6;
+  }
+
+  html[data-theme="dark"] body {
+    background-color: #111214;
+    color: #f3f4f6;
+  }
+
+  /* High-contrast accessible dark surface mappings without breaking inline utility colors */
+  html[data-theme="dark"] .bg-\[\#F6F6F3\],
+  html[data-theme="dark"] .bg-\[\#F6F6F3\]\/95 {
+    background-color: #111214 !important;
+  }
+
+  html[data-theme="dark"] .bg-white {
+    background-color: #1b1d21 !important;
+  }
+
+  html[data-theme="dark"] .bg-\[\#FAFAF8\] {
+    background-color: #23262b !important;
+  }
+
+  html[data-theme="dark"] .bg-\[\#EFEFEA\] {
+    background-color: #2b2f36 !important;
+  }
+
+  html[data-theme="dark"] .bg-\[\#FDF0EB\],
+  html[data-theme="dark"] .bg-\[\#FDF0EB\]\/60,
+  html[data-theme="dark"] .bg-\[\#FDF0EB\]\/50 {
+    background-color: rgba(200, 67, 27, 0.16) !important;
+  }
+
+  html[data-theme="dark"] .text-\[\#141517\] {
+    color: #f3f4f6 !important;
+  }
+
+  html[data-theme="dark"] .text-\[\#5A5D62\] {
+    color: #c2c6ce !important;
+  }
+
+  html[data-theme="dark"] .text-\[\#787B80\] {
+    color: #9ba0a9 !important;
+  }
+
+  html[data-theme="dark"] .border-\[\#E3E2DC\] {
+    border-color: #30343c !important;
+  }
+
+  html[data-theme="dark"] .divide-\[\#E3E2DC\] > :not(:first-child) {
+    border-color: #30343c !important;
+  }
+
+  html[data-theme="dark"] .bg-\[\#FEF2F2\] {
+    background-color: rgba(153, 27, 27, 0.22) !important;
+  }
+
+  html[data-theme="dark"] .text-\[\#991B1B\] {
+    color: #fca5a5 !important;
+  }
+
+  html[data-theme="dark"] .border-\[\#FECACA\] {
+    border-color: rgba(248, 113, 113, 0.4) !important;
+  }
+
+  html[data-theme="dark"] .text-\[\#166534\] {
+    color: #86efac !important;
+  }
+
+  html[data-theme="dark"] input,
+  html[data-theme="dark"] select,
+  html[data-theme="dark"] textarea {
+    background-color: #23262b;
+    color: #f3f4f6;
+    border-color: #393e47;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.clean-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.clean-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.clean-scroll::-webkit-scrollbar-thumb {
+  background: #d4d3cc;
+  border-radius: 999px;
+}
+.clean-scroll::-webkit-scrollbar-thumb:hover {
+  background: #b9b7ae;
+}
+html[data-theme="dark"] .clean-scroll::-webkit-scrollbar-thumb {
+  background: #3d424d;
+}
+
+.genie-glass {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+html[data-theme="dark"] .genie-glass {
+  background-color: rgba(27, 29, 33, 0.92);
+  border-color: #30343c !important;
+}
+
+html[data-theme="dark"] .genie-glass .bg-\[\#FAFAF8\]\/95 {
+  background-color: rgba(35, 38, 43, 0.94) !important;
+}
+

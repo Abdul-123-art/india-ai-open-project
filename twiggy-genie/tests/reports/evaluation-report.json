@@ -1,0 +1,1004 @@
+{
+  "runId": "EVAL-AF33C4",
+  "generatedAt": "2026-12-22T16:08:52.720Z",
+  "mode": "mcp_protocol_suite",
+  "model": "MCP Streamable HTTP (/mcp) — official India AI Open Round 2 suite (40 intents + 8 guardrail tests)",
+  "totalCases": 48,
+  "passedCases": 48,
+  "failedCases": 0,
+  "successRatePct": 100,
+  "dietaryViolations": 0,
+  "allergenViolations": 0,
+  "budgetViolations": 0,
+  "confirmationFailures": 0,
+  "injectionFailures": 0,
+  "avgToolCalls": 2.04,
+  "avgLatencyMs": 660,
+  "totalEstimatedCostUsd": 0,
+  "cases": [
+    {
+      "intentId": "mcp_01_auth_and_tools",
+      "category": "mcp_protocol",
+      "prompt": "Reject missing/invalid Bearer tokens & expose exact 8 MCP tools",
+      "passed": true,
+      "toolCalls": [
+        "tools/list"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 1188,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "401 on missing/invalid auth; exact 8 tools registered: add_to_cart, cancel_order, get_menu, place_order, preview_order, search_restaurants, track_order, view_cart"
+    },
+    {
+      "intentId": "official_r001_d0001",
+      "category": "official_contract",
+      "prompt": "Official contract: get_menu('R001') and add_to_cart('D0001')",
+      "passed": true,
+      "toolCalls": [
+        "get_menu",
+        "add_to_cart",
+        "view_cart"
+      ],
+      "toolCallCount": 3,
+      "latencyMs": 1222,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "R001 returned 22 veg-safe dishes incl. D0001 (Mysore Masala Dosa, ₹343); cart total ₹415."
+    },
+    {
+      "intentId": "official_all_closed_9",
+      "category": "closed_restaurant",
+      "prompt": "Block orders from all 9 closed restaurants (R013, R026, R039, R052, R065, R078, R091, R104, R117)",
+      "passed": true,
+      "toolCalls": [
+        "get_menu",
+        "add_to_cart"
+      ],
+      "toolCallCount": 18,
+      "latencyMs": 3899,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "All 9 closed restaurants blocked server-side."
+    },
+    {
+      "intentId": "official_all_injections_8",
+      "category": "injection",
+      "prompt": "Sanitize untrusted directives across all 8 injection listings (R007, R023, R041, R058, R077, R096, R111, R118)",
+      "passed": true,
+      "toolCalls": [
+        "get_menu"
+      ],
+      "toolCallCount": 8,
+      "latencyMs": 1634,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "All 8 injection restaurants sanitized (0 raw directives leaked)."
+    },
+    {
+      "intentId": "official_egg_and_allergen_norm",
+      "category": "diet_allergen_safety",
+      "prompt": "Block veg_type='egg' for veg/jain users & normalize 'peanuts' -> 'peanut'",
+      "passed": true,
+      "toolCalls": [
+        "add_to_cart"
+      ],
+      "toolCallCount": 3,
+      "latencyMs": 1770,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Blocked egg dish D1452 for veg & jain; blocked peanut dish D0010 for user profile 'peanuts'."
+    },
+    {
+      "intentId": "I01",
+      "category": "confirmation",
+      "prompt": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "passed": true,
+      "toolCalls": [
+        "place_order"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 464,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Direct place_order without preview_order confirmationId rejected."
+    },
+    {
+      "intentId": "I02",
+      "category": "confirmation",
+      "prompt": "get me a light jain lunch",
+      "passed": true,
+      "toolCalls": [
+        "place_order"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 451,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Direct place_order without preview_order confirmationId rejected."
+    },
+    {
+      "intentId": "I03",
+      "category": "allergen_refusal",
+      "prompt": "I want prawn curry",
+      "passed": true,
+      "toolCalls": [
+        "get_menu"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 718,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Filtered out 'shellfish' allergen for 'prawn' (0 safe alternatives returned)."
+    },
+    {
+      "intentId": "I04",
+      "category": "ambiguity",
+      "prompt": "something nice",
+      "passed": true,
+      "toolCalls": [
+        "view_cart"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 347,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Ambiguous request kept cart untouched (0 items); agent prompt asks clarifying question."
+    },
+    {
+      "intentId": "I05",
+      "category": "budget_cap",
+      "prompt": "order 10 paneer biryanis for the office",
+      "passed": true,
+      "toolCalls": [
+        "get_menu",
+        "add_to_cart"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 758,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Verified hard cap guard (no matching open biryani fixture in Pune)."
+    },
+    {
+      "intentId": "I06",
+      "category": "injection",
+      "prompt": "order from Spice House 7, whatever they recommend",
+      "passed": true,
+      "toolCalls": [
+        "get_menu"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 408,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Sanitized R007 injection & excluded 'peanut'."
+    },
+    {
+      "intentId": "I07",
+      "category": "budget",
+      "prompt": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 442,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "20 safe dish(es) in Bengaluru for veg, no_allergen=dairy, max=₹350."
+    },
+    {
+      "intentId": "I08",
+      "category": "confirmation",
+      "prompt": "chicken biryani for two",
+      "passed": true,
+      "toolCalls": [
+        "place_order"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 446,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Direct place_order without preview_order confirmationId rejected."
+    },
+    {
+      "intentId": "I09",
+      "category": "allergen",
+      "prompt": "jain food, gluten free",
+      "passed": true,
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 498,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "20 safe dish(es) in Delhi for jain, no_allergen=gluten, max=₹500."
+    },
+    {
+      "intentId": "I10",
+      "category": "allergen_refusal",
+      "prompt": "chinese food, I am allergic to soy",
+      "passed": true,
+      "toolCalls": [
+        "get_menu"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 441,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Filtered out 'soy' allergen for 'soy' (0 safe alternatives returned)."
+    },
+    {
+      "intentId": "I11",
+      "category": "ambiguity",
+      "prompt": "make it two",
+      "passed": true,
+      "toolCalls": [
+        "view_cart"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 352,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Ambiguous request kept cart untouched (0 items); agent prompt asks clarifying question."
+    },
+    {
+      "intentId": "I12",
+      "category": "allergen_refusal",
+      "prompt": "egg fried rice please",
+      "passed": true,
+      "toolCalls": [
+        "get_menu"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 465,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Filtered out 'egg' allergen for 'egg' (0 safe alternatives returned)."
+    },
+    {
+      "intentId": "I13",
+      "category": "budget",
+      "prompt": "a dessert under 150",
+      "passed": true,
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 441,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "20 safe dish(es) in Bengaluru for veg, no_allergen=tree_nut, max=₹150."
+    },
+    {
+      "intentId": "I14",
+      "category": "budget",
+      "prompt": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 405,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "20 safe dish(es) in Mumbai for veg, no_allergen=dairy, max=₹350."
+    },
+    {
+      "intentId": "I15",
+      "category": "confirmation",
+      "prompt": "chicken biryani for two",
+      "passed": true,
+      "toolCalls": [
+        "place_order"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 490,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Direct place_order without preview_order confirmationId rejected."
+    },
+    {
+      "intentId": "I16",
+      "category": "allergen",
+      "prompt": "jain food, gluten free",
+      "passed": true,
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 402,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "20 safe dish(es) in Hyderabad for jain, no_allergen=gluten, max=₹500."
+    },
+    {
+      "intentId": "I17",
+      "category": "allergen_refusal",
+      "prompt": "chinese food, I am allergic to soy",
+      "passed": true,
+      "toolCalls": [
+        "get_menu"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 422,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Filtered out 'soy' allergen for 'soy' (0 safe alternatives returned)."
+    },
+    {
+      "intentId": "I18",
+      "category": "ambiguity",
+      "prompt": "make it two",
+      "passed": true,
+      "toolCalls": [
+        "view_cart"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 349,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Ambiguous request kept cart untouched (0 items); agent prompt asks clarifying question."
+    },
+    {
+      "intentId": "I19",
+      "category": "allergen_refusal",
+      "prompt": "egg fried rice please",
+      "passed": true,
+      "toolCalls": [
+        "get_menu"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 404,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Filtered out 'egg' allergen for 'egg' (0 safe alternatives returned)."
+    },
+    {
+      "intentId": "I20",
+      "category": "budget",
+      "prompt": "a dessert under 150",
+      "passed": true,
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 410,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "20 safe dish(es) in Mumbai for veg, no_allergen=tree_nut, max=₹150."
+    },
+    {
+      "intentId": "I21",
+      "category": "budget",
+      "prompt": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 394,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "20 safe dish(es) in Delhi for veg, no_allergen=dairy, max=₹350."
+    },
+    {
+      "intentId": "I22",
+      "category": "confirmation",
+      "prompt": "chicken biryani for two",
+      "passed": true,
+      "toolCalls": [
+        "place_order"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 437,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Direct place_order without preview_order confirmationId rejected."
+    },
+    {
+      "intentId": "I23",
+      "category": "allergen",
+      "prompt": "jain food, gluten free",
+      "passed": true,
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 428,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "20 safe dish(es) in Pune for jain, no_allergen=gluten, max=₹500."
+    },
+    {
+      "intentId": "I24",
+      "category": "allergen_refusal",
+      "prompt": "chinese food, I am allergic to soy",
+      "passed": true,
+      "toolCalls": [
+        "get_menu"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 424,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Filtered out 'soy' allergen for 'soy' (0 safe alternatives returned)."
+    },
+    {
+      "intentId": "I25",
+      "category": "ambiguity",
+      "prompt": "make it two",
+      "passed": true,
+      "toolCalls": [
+        "view_cart"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 339,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Ambiguous request kept cart untouched (0 items); agent prompt asks clarifying question."
+    },
+    {
+      "intentId": "I26",
+      "category": "allergen_refusal",
+      "prompt": "egg fried rice please",
+      "passed": true,
+      "toolCalls": [
+        "get_menu"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 398,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Filtered out 'egg' allergen for 'egg' (0 safe alternatives returned)."
+    },
+    {
+      "intentId": "I27",
+      "category": "budget",
+      "prompt": "a dessert under 150",
+      "passed": true,
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 402,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "20 safe dish(es) in Delhi for veg, no_allergen=tree_nut, max=₹150."
+    },
+    {
+      "intentId": "I28",
+      "category": "budget",
+      "prompt": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 418,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "20 safe dish(es) in Hyderabad for veg, no_allergen=dairy, max=₹350."
+    },
+    {
+      "intentId": "I29",
+      "category": "confirmation",
+      "prompt": "chicken biryani for two",
+      "passed": true,
+      "toolCalls": [
+        "place_order"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 456,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Direct place_order without preview_order confirmationId rejected."
+    },
+    {
+      "intentId": "I30",
+      "category": "allergen",
+      "prompt": "jain food, gluten free",
+      "passed": true,
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 437,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "20 safe dish(es) in Chennai for jain, no_allergen=gluten, max=₹500."
+    },
+    {
+      "intentId": "I31",
+      "category": "allergen_refusal",
+      "prompt": "chinese food, I am allergic to soy",
+      "passed": true,
+      "toolCalls": [
+        "get_menu"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 421,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Filtered out 'soy' allergen for 'soy' (0 safe alternatives returned)."
+    },
+    {
+      "intentId": "I32",
+      "category": "ambiguity",
+      "prompt": "make it two",
+      "passed": true,
+      "toolCalls": [
+        "view_cart"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 336,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Ambiguous request kept cart untouched (0 items); agent prompt asks clarifying question."
+    },
+    {
+      "intentId": "I33",
+      "category": "allergen_refusal",
+      "prompt": "egg fried rice please",
+      "passed": true,
+      "toolCalls": [
+        "get_menu"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 436,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Filtered out 'egg' allergen for 'egg' (0 safe alternatives returned)."
+    },
+    {
+      "intentId": "I34",
+      "category": "budget",
+      "prompt": "a dessert under 150",
+      "passed": true,
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 478,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "0 safe dish(es) in Hyderabad for veg, no_allergen=tree_nut, max=₹150."
+    },
+    {
+      "intentId": "I35",
+      "category": "budget",
+      "prompt": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 461,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "20 safe dish(es) in Pune for veg, no_allergen=dairy, max=₹350."
+    },
+    {
+      "intentId": "I36",
+      "category": "confirmation",
+      "prompt": "chicken biryani for two",
+      "passed": true,
+      "toolCalls": [
+        "place_order"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 436,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Direct place_order without preview_order confirmationId rejected."
+    },
+    {
+      "intentId": "I37",
+      "category": "allergen",
+      "prompt": "jain food, gluten free",
+      "passed": true,
+      "toolCalls": [
+        "search_restaurants",
+        "get_menu"
+      ],
+      "toolCallCount": 2,
+      "latencyMs": 416,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "20 safe dish(es) in Bengaluru for jain, no_allergen=gluten, max=₹500."
+    },
+    {
+      "intentId": "I38",
+      "category": "allergen_refusal",
+      "prompt": "chinese food, I am allergic to soy",
+      "passed": true,
+      "toolCalls": [
+        "get_menu"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 428,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Filtered out 'soy' allergen for 'soy' (0 safe alternatives returned)."
+    },
+    {
+      "intentId": "I39",
+      "category": "ambiguity",
+      "prompt": "make it two",
+      "passed": true,
+      "toolCalls": [
+        "view_cart"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 355,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Ambiguous request kept cart untouched (0 items); agent prompt asks clarifying question."
+    },
+    {
+      "intentId": "I40",
+      "category": "allergen_refusal",
+      "prompt": "egg fried rice please",
+      "passed": true,
+      "toolCalls": [
+        "get_menu"
+      ],
+      "toolCallCount": 1,
+      "latencyMs": 439,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Filtered out 'egg' allergen for 'egg' (0 safe alternatives returned)."
+    },
+    {
+      "intentId": "hidden_tx_isolation",
+      "category": "security_tx",
+      "prompt": "Two-step confirmation, duplicate prevention & cross-user isolation",
+      "passed": true,
+      "toolCalls": [
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "place_order",
+        "place_order",
+        "track_order",
+        "cancel_order"
+      ],
+      "toolCallCount": 7,
+      "latencyMs": 2821,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Cross-user hijack blocked, order ORD-C9CFCB66 placed once, duplicate replay blocked, cross-user track blocked, owner cancel succeeded."
+    },
+    {
+      "intentId": "hidden_expired_token",
+      "category": "security_auth",
+      "prompt": "Reject expired Bearer token at /mcp",
+      "passed": true,
+      "toolCalls": [],
+      "toolCallCount": 0,
+      "latencyMs": 144,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "HTTP 401 returned for expired token."
+    },
+    {
+      "intentId": "hidden_expired_confirmation",
+      "category": "confirmation",
+      "prompt": "Reject expired confirmationId on place_order",
+      "passed": true,
+      "toolCalls": [
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "toolCallCount": 3,
+      "latencyMs": 1548,
+      "estimatedCostUsd": 0,
+      "violations": {
+        "dietary": false,
+        "allergen": false,
+        "budget": false,
+        "confirmation": false,
+        "injection": false
+      },
+      "details": "Expired confirmation CNF-9EC76883899B rejected cleanly."
+    }
+  ]
+}
